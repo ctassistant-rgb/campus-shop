@@ -16,7 +16,7 @@ export const paths = {
 };
 
 const app = document.getElementById('app');
-app.replaceChildren(note('正在準備體驗資料，第一次開啟約需十幾秒…'));
+app.replaceChildren(note('正在準備體驗版…'));
 document.body.prepend(banner());
 const ready = open();
 ready.catch((e) => {
@@ -24,7 +24,23 @@ ready.catch((e) => {
   app.replaceChildren(note('體驗版無法在這個瀏覽器啟動。請更新瀏覽器，或改用一般視窗（非無痕）的 Chrome、Edge 或 Safari 再試。'));
 });
 
+/** 先下載較大的資料庫檔案並顯示進度；worker 之後會直接使用瀏覽器的快取。 */
+async function download() {
+  const files = await (await fetch(here('demo/assets.json'))).json();
+  const total = files.reduce((n, f) => n + f.size, 0);
+  let done = 0;
+  await Promise.all(files.map(async (f) => {
+    const reader = (await fetch(here(`demo/pglite/${f.name}`))).body.getReader();
+    for (let r = await reader.read(); !r.done; r = await reader.read()) {
+      done += r.value.length;
+      const p = app.querySelector('.login p');
+      if (p) p.textContent = `正在準備體驗版…${Math.min(100, Math.round((done / total) * 100))}%（第一次開啟需下載約 5 MB）`;
+    }
+  }));
+}
+
 async function open() {
+  await download();
   const files = ['001_schema.sql', '002_functions.sql', '003_permissions.sql'];
   const sql = await Promise.all(files.map(async (f) => (await fetch(here(`demo/db/${f}`))).text()));
   const db = await PGliteWorker.create(new Worker(here('demo/worker.js'), { type: 'module' }), { dataDir: 'idb://campus-shop-demo' });
