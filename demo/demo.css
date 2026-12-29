@@ -1,0 +1,5 @@
+.demo-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding: 6px 20px; background: #fff3bf; font-size: 15px; }
+.demo-banner p { flex: 1 1 320px; }
+.demo-banner a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; }
+.demo-banner button { min-height: 44px; padding: 0 14px; border-color: transparent; background: none; font-size: 15px; text-decoration: underline; }
+@media print { .demo-banner { display: none; } }
