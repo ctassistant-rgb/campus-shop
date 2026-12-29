@@ -1,0 +1,90 @@
+/* 直向：資訊在上、分頁在底部；橫向：左側固定欄。 */
+.student aside { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px; padding: 14px 20px 18px; background: var(--ink); color: #fff; }
+.who { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.who button { color: #fff; }
+.balance { display: flex; align-items: baseline; gap: 12px; }
+.balance strong { font-size: 52px; line-height: 1; font-variant-numeric: tabular-nums; }
+.group-balances { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 20px; order: 3; }
+.group-balances li { display: flex; gap: 10px; }
+.scan { min-height: 60px; padding: 0 24px; border-color: var(--tag); background: var(--tag); font-size: 20px; }
+.scan:hover { border-color: #fff; }
+.scan svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.student nav {
+  position: fixed;
+  z-index: 5;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--paper);
+  border-top: 1.5px solid var(--line);
+}
+.student nav button { min-height: 62px; padding: 0 4px; border: 0; border-top: 4px solid transparent; border-radius: 0; background: none; color: var(--muted); }
+.student nav button[aria-current] { border-top-color: var(--go); color: var(--ink); }
+
+.student main { padding: 22px 20px 96px; }
+.student section > h1 { margin-bottom: 16px; }
+.waiting { width: 100%; justify-content: flex-start; margin-bottom: 20px; padding: 12px 16px; border-color: transparent; background: #fff3bf; text-align: left; white-space: normal; }
+
+/* 商品放在層板上，下方是黃色價格標籤 */
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 0; }
+.product { display: grid; grid-template-rows: auto auto 1fr; }
+.picture { display: grid; place-items: center; height: 150px; overflow: hidden; }
+.picture img { max-width: 86%; max-height: 100%; object-fit: contain; align-self: end; mix-blend-mode: multiply; }
+.picture span { display: grid; place-items: center; width: 104px; height: 104px; margin-top: auto; border-radius: 10px 10px 0 0; background: #d5dee8; color: #5a6b82; font-size: 46px; font-weight: 700; }
+.tag { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 68px; padding: 8px 14px; border: solid #b9c5d2; border-width: 7px 0 0; background: var(--tag); box-shadow: inset -1.5px 0 #e0b400; }
+.tag h2 { font-size: 18px; }
+.price { flex: none; font-weight: 700; }
+.price b { font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums; }
+.detail { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px 0; font-size: 15px; color: var(--muted); }
+.stock { flex: none; margin-left: auto; font-weight: 700; color: var(--ink); }
+.off .picture { opacity: .45; }
+.off .tag { background: #dde4eb; box-shadow: none; }
+
+.rows { background: var(--paper); border-radius: 10px; }
+.rows li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; }
+.rows li + li { border-top: 1.5px solid var(--ground); }
+.rows li > div { display: grid; align-content: start; gap: 2px; }
+.num { flex: none; justify-items: end; text-align: right; font-variant-numeric: tabular-nums; }
+.num > b { font-size: 21px; }
+.plus { color: var(--go); }
+.num button { margin-top: 6px; }
+
+.viewfinder { display: grid; place-items: center; aspect-ratio: 4 / 3; max-height: 52dvh; margin: 0 auto; overflow: hidden; border-radius: 10px; background: var(--ink); }
+.viewfinder video { width: 100%; height: 100%; object-fit: cover; }
+.scan-hint { padding: 12px 0; font-weight: 700; text-align: center; }
+dialog .code-entry { grid-template-columns: 1fr auto; gap: 6px 10px; }
+.code-entry label { grid-column: 1 / -1; }
+.code-entry input { font-size: 21px; letter-spacing: .12em; text-transform: uppercase; }
+
+.confirm { display: grid; gap: 16px; }
+.confirm-item { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 18px; }
+.confirm-item .picture { height: 120px; }
+.confirm-item .picture span { width: 96px; height: 96px; margin: auto; border-radius: 10px; }
+.after { font-size: 19px; font-weight: 700; }
+.confirm .actions button { flex: 1; min-height: 56px; font-size: 18px; }
+.done { display: grid; gap: 12px; }
+.done-title { font-size: 25px; font-weight: 700; }
+.receipt { padding: 12px; background: var(--tag); font-size: 26px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.done button { min-height: 56px; }
+
+@media (min-width: 900px) and (orientation: landscape) {
+  .student { display: grid; grid-template-columns: 270px 1fr; min-height: 100dvh; }
+  .student aside { position: sticky; top: 0; grid-template-columns: 1fr; align-content: start; gap: 18px; height: 100dvh; padding: 20px; overflow-y: auto; }
+  .balance { display: grid; gap: 6px; }
+  .balance strong { font-size: 72px; }
+  .group-balances { display: grid; order: 0; }
+  .group-balances li { justify-content: space-between; }
+  .student nav { position: static; grid-template-columns: 1fr; gap: 4px; margin-top: 8px; padding: 0; border: 0; background: none; }
+  .student nav button { justify-content: flex-start; min-height: 50px; padding: 0 14px; border: 0; border-radius: 8px; color: #d3dce8; }
+  .student nav button[aria-current] { background: #2b3d59; color: #fff; }
+  .student main { padding: 28px 32px 48px; }
+  .toast { bottom: 28px; }
+}
+@media (max-width: 480px) {
+  .student aside { grid-template-columns: 1fr; }
+  .shelf { grid-template-columns: 1fr 1fr; }
+  .tag { flex-wrap: wrap; }
+  .confirm-item { grid-template-columns: 96px 1fr; }
+}

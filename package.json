@@ -1,0 +1,24 @@
+{
+  "name": "campus-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.2"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server/index.mjs",
+    "migrate": "node --env-file=.env.admin scripts/migrate.mjs",
+    "create-admin": "node --env-file=.env.admin scripts/create-admin.mjs",
+    "dev": "node scripts/dev.mjs",
+    "dev:stop-db": "node scripts/dev-db.mjs stop",
+    "test": "node --test test/*.test.mjs",
+    "build:demo": "node scripts/build-demo.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.devdb/
+dist-demo/
+.env
+.env.admin
+*.pem
+*.dump
