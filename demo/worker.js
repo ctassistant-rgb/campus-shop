@@ -5,7 +5,8 @@ import { packError } from './pg-error.mjs';
 
 worker({
   init(options) {
-    const db = new PGlite(options.dataDir);
+    // relaxedDurability：合併寫入瀏覽器儲存空間，不必每句 SQL 都等待，啟動才不會過慢。
+    const db = new PGlite(options.dataDir, { relaxedDurability: true });
     for (const name of ['execProtocol', 'execProtocolStream']) {
       const original = db[name].bind(db);
       db[name] = async (...args) => {
